@@ -45,4 +45,7 @@ test.only ('UI Controls', async ({ page }) =>
   await expect(page.locator('#terms')).toBeChecked(); //toBeChecked() is used to assert that the element is checked
   await page.locator('#terms').uncheck(); //uncheck() is used to uncheck the checkbox
   expect(await page.locator('#terms').isChecked()).toBeFalsy();
+  const documentLink = page.locator('a[href*="documents-request"]'); //locator for link with href containing "documents-request"
+  await expect(documentLink).toHaveAttribute('class', 'blinkingText'); //toHaveAttribute() is used to assert that the element has the specified attribute with the specified value
+  await expect(documentLink).toHaveAttribute('href', 'documents-request'); //toHaveAttribute() is used to assert that the element has the specified attribute with the specified value
 });

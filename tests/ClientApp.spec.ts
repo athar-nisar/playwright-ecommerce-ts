@@ -4,7 +4,7 @@ test.only ('Browser context Playwright test', async ({ page }) =>
   {
   await page.goto ("https://rahulshettyacademy.com/client/"); //navigate to the url
   const pageitems = page.locator(".card-body h5"); //traversing for locator for all the items on the page
-  const usermail = `athar_${Date.now()}@testmail.com`; //creating a unique email address for the user by appending the current timestamp to the username
+  const usermail = `athar_${Date.now()}@testmail.com`; // creating a unique email address for each test run using the current timestamp
   //Registering a new user
   await page.locator(".text-reset").click(); // Click on element with class "text-reset"
   await page.locator("#firstName").fill("Gogo"); // Fill the first name field

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'; // import { test, expect } from '@playwright/test'; is used to import the test and expect functions from the Playwright testing library. The test function is used to define test cases, while the expect function is used for assertions within those tests.
 
-test.only ('Browser context Playwright test', async ({ browser }) => 
+test ('Browser context Playwright test', async ({ browser }) => 
   {
   // chrome - plugins/cookies
   const context = await browser.newContext(); // incognito mode
@@ -27,11 +27,22 @@ test.only ('Browser context Playwright test', async ({ browser }) =>
   console.log (allItems);
 });
 
-test ('Page Playwright test', async ({ page }) => //By using test.only, we can run only this test and ignore other tests in the file. This is useful for debugging a single test case.
+test.only ('UI Controls', async ({ page }) =>
   {
     // chrome - plugins/cookies
-  await page.goto('https://www.google.com');
-  console.log (await page.title());
-  await expect(page).toHaveTitle('Google');
-  await page.pause(); // Freezes the test and keeps the window open
+  await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+  const userName = page.locator('#username');
+  const password = page.locator('#password');
+  const signInButton = page.locator('#signInBtn');
+  const dropdown = page.locator('select.form-control');
+  await dropdown.selectOption('consult'); //selectOption() is used to select an option from a dropdown
+  await page.locator('.radiotextsty').last().click(); //last() is used to get the last element from the list of elements with the same locator, if more than 2 elements nth(1) can be used to get the second or any number of element from the list of elements with the same locator
+  await page.locator('#okayBtn').click(); //web based pop up
+  //assertion
+  console.log(await page.locator('.radiotextsty').last().isChecked()); //isChecked() is used to get the checked status of the element in output (not assertion true or false)
+  await expect(page.locator('.radiotextsty').last()).toBeChecked(); //toBeChecked() is used to assert that the element is checked
+  await page.locator('#terms').check(); //check() is used to check the checkbox
+  await expect(page.locator('#terms')).toBeChecked(); //toBeChecked() is used to assert that the element is checked
+  await page.locator('#terms').uncheck(); //uncheck() is used to uncheck the checkbox
+  expect(await page.locator('#terms').isChecked()).toBeFalsy();
 });

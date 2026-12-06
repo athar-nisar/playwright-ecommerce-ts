@@ -49,3 +49,23 @@ test.only ('UI Controls', async ({ page }) =>
   await expect(documentLink).toHaveAttribute('class', 'blinkingText'); //toHaveAttribute() is used to assert that the element has the specified attribute with the specified value
   await expect(documentLink).toHaveAttribute('href', 'documents-request'); //toHaveAttribute() is used to assert that the element has the specified attribute with the specified value
 });
+
+test.only ('Child window handling', async ({ browser }) =>
+  {
+const context = await browser.newContext(); // incognito mode
+  const page = await context.newPage(); // new page and capture page in const page
+  const username = page.locator ('#username')
+      await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+        const documentLink = page.locator('a[href*="documents-request"]'); //locator for link with href containing "documents-request"
+        const [newPage] = await Promise.all([ //promise.all() is used to wait for multiple promises to resolve
+        context.waitForEvent ("page"), //wait for the child window to open promise pending, rejected, fulfilled
+         documentLink.click(),
+        ]) //click on the link to open the child window
+//new page is opened
+   const text = await newPage.locator('.red').innerText(); //locator for the text in the child window
+const arrayText = text.split('@') //split the text with @ and store in array
+const domain = arrayText[1].split(" ") [0] //refer JS section
+  console.log(domain);
+await page.locator ('#username').fill(domain); //fill the username field with the domain name from the child window
+page.pause(); //pause the test execution for debugging
+})

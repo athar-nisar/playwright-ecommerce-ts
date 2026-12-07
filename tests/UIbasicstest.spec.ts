@@ -67,5 +67,6 @@ const arrayText = text.split('@') //split the text with @ and store in array
 const domain = arrayText[1].split(" ") [0] //refer JS section
   console.log(domain);
 await page.locator ('#username').fill(domain); //fill the username field with the domain name from the child window
+console.log (await page.locator('#username').inputValue()); //inputValue() is used to get the value of the input field - done when some value is filled in the input field
 page.pause(); //pause the test execution for debugging
 })

@@ -3,7 +3,8 @@ import { test, expect } from '@playwright/test'; // import { test, expect } from
 test.only ('Browser context Playwright test', async ({ page }) => 
   {
   await page.goto ("https://rahulshettyacademy.com/client/"); //navigate to the url
-  const pageitems = page.locator(".card-body h5"); //traversing for locator for all the items on the page
+  const products = page.locator(".card-body"); //traversing for locator for all the items on the page
+  const productName = "ZARA COAT 3"; //product name to be searched
   const usermail = `athar_${Date.now()}@testmail.com`; // creating a unique email address for each test run using the current timestamp
   //Registering a new user
   await page.locator(".text-reset").click(); // Click on element with class "text-reset"
@@ -20,7 +21,20 @@ test.only ('Browser context Playwright test', async ({ page }) =>
   await page.locator("#userEmail").fill(usermail);
   await page.locator("#userPassword").fill("Gogo@1234");
   await page.locator("#login").click();
-  await pageitems.first().waitFor(); // Wait for the first item to be visible
-  const allItems = await pageitems.allTextContents();
+  await products.first().waitFor(); // Wait for the first item to be visible
+  const allItems = await products.allTextContents();
   console.log (allItems);
+  //ZARA COAT 3
+  const count = await products.count();
+  for (let i = 0; i < count; ++i)
+  {
+   if (await products.nth(i).locator("b").innerText() === productName) //chaining locators to find the product name dynamically
+  {
+    console.log("Product found!");
+    //Click on the add to cart button for the product
+    await products.nth(i).locator("text= Add To Cart").click(); //chaining locators to find the add to cart button dynamically
+    break;
+   }
+  }
+  
   })

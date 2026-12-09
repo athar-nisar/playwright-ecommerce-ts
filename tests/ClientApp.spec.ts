@@ -36,5 +36,32 @@ test.only ('Browser context Playwright test', async ({ page }) =>
     break;
    }
   }
-  
-  })
+  await page.locator (".btn.btn-custom[routerlink='/dashboard/cart']").click(); // Click on the cart button
+  await page.locator("div li").first().waitFor(); // Wait for the cart items to be visible
+  const bool = await page.locator ("h3:has-text('ZARA COAT 3')").isVisible(); //finding element text with its tag h3
+  expect(bool).toBeTruthy(); //Assertion to check if the product is in the cart
+  //In concise manner await expect(page.locator("h3:has-text('ZARA COAT 3')")).toBeVisible(); //Assertion to check if the product is in the cart
+  await page.locator("text=Checkout").click(); // Click on the checkout button
+  await page.locator (".payment__type.payment__type--cc.active"). click(); // Click on the credit card payment option
+  await page.locator("input[value='4542 9931 9292 2293']").fill("4542 9931 9292 2293"); // Fill the credit card number
+  await page.locator('div.field.small').locator('select').nth(0).selectOption('12'); //selectOption() is used to select an option from a dropdown
+  await page.locator('div.field.small').locator('select').nth(1).selectOption('28');
+  await page.locator('.field.small:has-text("CVV Code") input').fill('123');
+  await page.locator('.field:has-text("Name on Card") input').fill('Athar'); // Use .field (not .field.small)
+  await page.locator('.field.small:has-text("Apply Coupon") input').fill('rahulshettyacademy');
+  await page.locator('button:has-text("Apply Coupon")').click(); // Click on the apply coupon button
+  await page.locator('.ngx-spinner-overlay').waitFor({ state: 'hidden' });
+await page.locator('.user__name input[type="text"]').fill(usermail);
+  await page.locator("[placeholder*='Country']").pressSequentially("ind", { delay: 150 }); //pressSequentially() is used to type the country name in the input field
+  const dropdown = page.locator(".ta-results");
+  await dropdown.first().waitFor(); // Wait for the first option to be visible
+const optionsCount = await dropdown.locator("button").count();
+   for (let i = 0; i < optionsCount; ++i) {
+      const text = await dropdown.locator("button").nth(i).textContent();
+      if (text === " India") {
+         await dropdown.locator("button").nth(i).click();
+         break;
+      }
+  }
+  await page.locator('a:has-text("PLACE ORDER")').click(); // Click on the place order button
+})

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'; // import { test, expect } from '@playwright/test'; is used to import the test and expect functions from the Playwright testing library. The test function is used to define test cases, while the expect function is used for assertions within those tests.
 
-test ('Browser context Playwright test', async ({ browser }) => 
+test.only ('Browser context Playwright test', async ({ browser }) => 
   {
   // chrome - plugins/cookies
   const context = await browser.newContext(); // incognito mode
@@ -25,9 +25,27 @@ test ('Browser context Playwright test', async ({ browser }) =>
   console.log(await inventoryItems.nth(1).textContent()); //nth(1) is used to get the second element from the list of elements with the same locator
   const allItems = await inventoryItems.allTextContents(); //allTextContents() is used to get the text content of all elements with the same locator
   console.log (allItems);
+
+  await page.getByRole ('button', {name: 'Open Menu'}).click();
+  await page.getByRole ('button', {name: 'Dynamic Catalog'}).click();
+  await page.getByRole ('button', {name: 'Lazy Load'}).click();
+  await page.mouse.wheel(0, 5000); //scroll down the page
+  await page.getByText ('Test.allTheThings() T-Shirt (Red) (S)').isVisible();
+  await page.getByRole ('button', {name: 'Open Menu'}).click();
+  await page.getByRole ('button', {name: 'All Items'}).click();
+  await page.getByText ('Sauce Labs Fleece Jacket').click();
+  await page.getByRole ('button', {name: 'Add to cart'}).click();
+  await page.getByRole ('button', {name: /Cart/i}).click();
+  await page.getByRole ('button', {name: 'checkout'}).click();
+  await page.getByPlaceholder ('First Name').fill('Test'); //fill the first name field
+  await page.getByPlaceholder ('Last Name').fill('userAN'); 
+  await page.getByPlaceholder ('Zip/Postal Code').fill('180092'); 
+  await page.getByRole ('button', {name: 'continue'}).click();
+  await page.getByRole ('button', {name: 'Finish'}).click();
+  await expect(page.getByText('Thank you for your order!')).toBeVisible();
 });
 
-test.only ('UI Controls', async ({ page }) =>
+test ('UI Controls', async ({ page }) =>
   {
     // chrome - plugins/cookies
   await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
@@ -50,7 +68,7 @@ test.only ('UI Controls', async ({ page }) =>
   await expect(documentLink).toHaveAttribute('href', 'documents-request'); //toHaveAttribute() is used to assert that the element has the specified attribute with the specified value
 });
 
-test.only ('Child window handling', async ({ browser }) =>
+test ('Child window handling', async ({ browser }) =>
   {
 const context = await browser.newContext(); // incognito mode
   const page = await context.newPage(); // new page and capture page in const page

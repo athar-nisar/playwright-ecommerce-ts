@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'; // import { test, expect } from '@playwright/test'; is used to import the test and expect functions from the Playwright testing library. The test function is used to define test cases, while the expect function is used for assertions within those tests.
 
-test.only ('Browser context Playwright test', async ({ page }) => 
+test ('Browser context Playwright test', async ({ page }) => 
   {
   await page.goto ("https://rahulshettyacademy.com/client/"); //navigate to the url
   const products = page.locator(".card-body"); //traversing for locator for all the items on the page
@@ -38,6 +38,7 @@ test.only ('Browser context Playwright test', async ({ page }) =>
    }
   }
   await page.locator (".btn.btn-custom[routerlink='/dashboard/cart']").click(); // Click on the cart button
+     await expect(page.locator("[routerlink*='cart'] label")).toHaveText('1');
   await page.locator("div li").first().waitFor(); // Wait for the cart items to be visible
   const bool = await page.locator ("h3:has-text('ZARA COAT 3')").isVisible(); //finding element text with its tag h3
   expect(bool).toBeTruthy(); //Assertion to check if the product is in the cart

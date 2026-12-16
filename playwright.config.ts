@@ -12,7 +12,7 @@ export default defineConfig({
   use: {
     headless: false,
     launchOptions: {
-      slowMo: 500, // Pauses .5 second between each action
+      slowMo: 300, // Pauses .5 second between each action
     },
   },
   projects: [

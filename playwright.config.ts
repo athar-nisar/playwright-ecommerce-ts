@@ -3,13 +3,15 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 35 * 1000, // 35 seconds timeout
+  timeout: 30 * 1000, // 30 seconds timeout
   expect: {
     timeout: 5000, // explicit for assertion timeout
   },
   reporter: 'html',
-
+    
   use: {
+    actionTimeout: 10 * 1000,
+    navigationTimeout: 30 * 1000,
     headless: false,
     launchOptions: {
       slowMo: 300, // Pauses .5 second between each action

@@ -1,4 +1,3 @@
-[Uploading readme.md…]()
 # Playwright E-Commerce Automation (TypeScript)
 
 Automated end-to-end UI test suite built with **Playwright** and **TypeScript**, covering core e-commerce user journeys and browser interaction patterns.

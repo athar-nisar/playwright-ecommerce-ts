@@ -17,12 +17,13 @@ test ('Client App Registration', async ({ page }) =>
   await page.getByLabel(" I am 18 year or Older ").check();
   await page.getByRole ('radio', {name: "Male"}).check();
   await page.getByRole("button", {name: "Register"}).click();
-  await page.locator(".btn.btn-primary").waitFor(); // Wait for login button to be visible
-  await page.locator(".btn.btn-primary").click(); // Click on login button
-  await page.locator("#userEmail").fill(usermail); 
-  await page.locator("#userEmail").fill("athar_1796988034118@testmail.com"); // harcoded login
-  await page.locator("#userPassword").fill("Gogo@1234");
-  await page.locator("#login").click();
+  await page.getByRole("button", {name: "Login"}).waitFor(); // Wait for login button to be visible
+  //await page.getByRole("button", {name: "Login"}).click(); // Click on login button
+  await page.getByPlaceholder("email@example.com").fill(usermail);
+  await page.getByPlaceholder("enter your passsword").fill("Gogo@1234");
+  //await page.locator("#userEmail").fill("athar_1796988034118@testmail.com"); // harcoded login
+  //await page.locator("#userPassword").fill("Gogo@1234");
+  await page.getByRole("button", {name: "Login"}).click();
   await products.first().waitFor(); // Wait for the first item to be visible
   const allItems = await products.allTextContents();
   console.log (allItems);

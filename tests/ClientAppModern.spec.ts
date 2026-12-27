@@ -7,15 +7,16 @@ test ('Client App Registration', async ({ page }) =>
   const productName = "ZARA COAT 3"; //product name to be searched
   const usermail = `athar_${Date.now()}@testmail.com`; // creating a unique email address for each test run using the current timestamp
   //Registering a new user
-  await page.locator(".text-reset").click(); // Click on element with class "text-reset"
-  await page.locator("#firstName").fill("Gogo"); // Fill the first name field
-  await page.locator("#lastName").fill("Bogo");
-  await page.locator("#userEmail").fill(usermail);
-  await page.locator("#userMobile").fill("1234567890");
-  await page.locator("#userPassword").fill("Gogo@1234");
-  await page.locator("#confirmPassword").fill("Gogo@1234");
-  await page.locator("input[type='checkbox']").check();
-  await page.locator("#login").click();
+  await page.getByRole("button", {name: "Register"}).click(); 
+  await page.getByPlaceholder("First Name").fill("Gogo"); // Fill the first name field
+  await page.getByPlaceholder("Last Name").fill("Bogo");
+  await page.getByPlaceholder("email@example.com").fill(usermail);
+  await page.getByPlaceholder("enter your number").fill("1234567890");
+  await page.getByPlaceholder("Passsword").fill("Gogo@1234");
+  await page.getByPlaceholder("Confirm Passsword").fill("Gogo@1234");
+  await page.getByLabel(" I am 18 year or Older ").check();
+  await page.getByRole ('radio', {name: "Male"}).check();
+  await page.getByRole("button", {name: "Register"}).click();
   await page.locator(".btn.btn-primary").waitFor(); // Wait for login button to be visible
   await page.locator(".btn.btn-primary").click(); // Click on login button
   await page.locator("#userEmail").fill(usermail); 

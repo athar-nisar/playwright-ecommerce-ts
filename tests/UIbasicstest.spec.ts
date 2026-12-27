@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'; // import { test, expect } from '@playwright/test'; is used to import the test and expect functions from the Playwright testing library. The test function is used to define test cases, while the expect function is used for assertions within those tests.
 
-test.only ('Browser context Playwright test', async ({ browser }) => 
+test ('Browser context Playwright test', async ({ browser }) => 
   {
   // chrome - plugins/cookies
   const context = await browser.newContext(); // incognito mode

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
  
-test('Modern Products', async ({ page }) => {
+test ('Modern Products', async ({ page }) => {
     test.setTimeout(50000); // this test level timeout is 50 sec which is more than the default 30 sec timeout set in playwright.config.ts
     const lazyexpect = expect.configure({ timeout: 8000}); //testlevel TO for assertions
     page.setDefaultTimeout(9000); //this is a testlevel TO for actions

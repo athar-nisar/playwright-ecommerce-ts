@@ -12,7 +12,7 @@ export default defineConfig({
   use: {
     actionTimeout: 10 * 1000,
     navigationTimeout: 30 * 1000,
-    headless: false,
+    headless: true,
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
     launchOptions: {

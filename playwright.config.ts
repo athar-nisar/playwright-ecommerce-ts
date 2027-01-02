@@ -14,7 +14,7 @@ export default defineConfig({
     navigationTimeout: 30 * 1000,
     headless: true,
     screenshot: "only-on-failure",
-    trace: "retain-on-failure",
+    trace: "retain-on-failure", //off, on
     launchOptions: {
       slowMo: 300, // Pauses .5 second between each action
     },
